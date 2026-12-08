@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "V_0=2,\\qquad V_1=p,\\qquad V_{n+2}=pV_{n+1}-V_n\\quad(n\\ge 0).",
+      "id": "companion-recurrence",
+      "lean_fragment": "def FMSLucasVerticalSlice.V (m : ℕ) (p : ℤ) : ℕ → ZMod m\n  | 0 => 2\n  | 1 => p\n  | n + 2 => (p : ZMod m) * V m p (n + 1) - V m p n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m>2$ be an integer and take $p\\in\\mathbb{Z}$ with $|p|>2$, the nondegenerate range for $q=1$ in Convention 2.2.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ (m : ℕ) (p : ℤ) (P : ℕ),\n    2 < m → 2 < p.natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The period $P$ is the least positive integer $r$ such that $V_r\\equiv V_0\\pmod m$ and $V_{r+1}\\equiv V_1\\pmod m$.",
+      "id": "least-period",
+      "lean_fragment": "0 < P ∧ V m p P = V m p 0 ∧ V m p (P + 1) = V m p 1 ∧\n    ∀ r : ℕ, 0 < r → V m p r = V m p 0 → V m p (r + 1) = V m p 1 → P ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry point $e_V(m)$, when it exists, is the least positive integer $e$ with $V_e\\equiv 0\\pmod m$. Assume either that $e_V(m)$ is undefined or that it exists and $P\\ne 4e_V(m)$, so the order $\\omega_V(m)=P/e_V(m)$ differs from $4$ whenever defined.",
+      "id": "entry-and-order",
+      "lean_fragment": "def FMSLucasVerticalSlice.IsEntryPoint (m : ℕ) (p : ℤ) (e : ℕ) : Prop :=\n  0 < e ∧ V m p e = 0 ∧ ∀ r : ℕ, 0 < r → V m p r = 0 → e ≤ r\n\n/-- Question 5.5, using the two consecutive residues to characterize a vertical slice. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (p : ℤ) (P : ℕ),\n    2 < m → 2 < p.natAbs → FMSLucasVerticalSlice.IsPeriod m p P →\n    (∀ e : ℕ, FMSLucasVerticalSlice.IsEntryPoint m p e → P ≠ 4 * e) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists\\,0\\le s<P\\quad\\forall n\\ge 0,\\quad V_n+V_{n+s}\\equiv 0\\pmod m.",
+      "id": "global-reflection",
+      "lean_fragment": "∃ s : ℕ, s < P ∧ ∀ n : ℕ,\n        FMSLucasVerticalSlice.V m p n + FMSLucasVerticalSlice.V m p (n + s) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists\\,0\\le s<P,\\quad V_s\\equiv-2\\pmod m\\quad\\text{and}\\quad V_{s+1}\\equiv-p\\pmod m.",
+      "id": "two-residue-criterion",
+      "lean_fragment": "∃ s : ℕ, s < P ∧ FMSLucasVerticalSlice.V m p s = -2 ∧\n        FMSLucasVerticalSlice.V m p (s + 1) = -(p : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c5e8ee004a33337663d005b7305a208e324c5b6",
+  "reading": {
+    "en": {
+      "contribution": "The two consecutive residues give a finite criterion for the full circle. The criterion is available even when the companion sequence has no positive zero modulo the modulus.",
+      "credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed Question 5.5 in arXiv:2408.14632v2. The fixed TrureTuring declaration proves the two-trace criterion, and the Lean adaptation specializes it to the frozen modulus and period definitions.",
+      "motivation": "Theorem 4.11 proves cancellation in the order-four case. Figure 5 shows that outside that case neither the presence of a cancelling pair nor the period modulo four determines a vertical slice.",
+      "statement": "Let $V_n=V_n(p,1)$ be the companion Lucas sequence defined by\n\n$$\nV_0=2,\\qquad V_1=p,\\qquad V_{n+2}=pV_{n+1}-V_n\\quad(n\\ge 0).\n$$\n\nLet $P=\\pi_V(m)$ be its least positive period modulo $m$. Arrange one period on a circle with position $0$ at the top. A vertical slice means that all pairs reflected across one axis have sum zero modulo $m$. Since $V_{(-j)\\bmod P}\\equiv V_j\\pmod m$, reflection $j\\mapsto (s-j)\\bmod P$ gives the following shift formulation, with nonnegative integer indices and $s=0$ allowed.\n\n$$\n\\exists\\,0\\le s<P\\quad\\forall n\\ge 0,\\quad V_n+V_{n+s}\\equiv 0\\pmod m.\n$$\n\nIn the range of Question 5.5, prove that a vertical slice exists if and only if the following two consecutive residues occur.\n\n$$\n\\exists\\,0\\le s<P,\\quad V_s\\equiv-2\\pmod m\\quad\\text{and}\\quad V_{s+1}\\equiv-p\\pmod m.\n$$",
+      "title": "Fiebig–Mbirika–Spilker Question 5.5 on Vertical Slices of Companion Lucas Sequences"
+    },
+    "zh": {
+      "contribution": "检验两个相邻余数即可判定一个候选位移在整个周期上的逐对抵消。即使伴随序列没有正指标零点，仍可应用此判据。",
+      "credit": "Morgan Fiebig、aBa Mbirika 和 Jürgen Spilker 在 arXiv:2408.14632v2 提出问题 5.5。固定版本的 TrureTuring 给出两项迹的充要判据，本题 Lean 解答将其特化到冻结稿给出的模数和周期定义。",
+      "motivation": "原文定理 4.11 处理阶为四时的抵消。图 5 表明，在其余情形下，即使出现单对抵消，或者两个周期模四同余，竖直切片的存在性仍须进一步判别。",
+      "statement": "设 $V_n=V_n(p,1)$ 为满足下列递推的伴随卢卡斯数列。\n\n$$\nV_0=2,\\qquad V_1=p,\\qquad V_{n+2}=pV_{n+1}-V_n\\quad(n\\ge 0).\n$$\n\n设 $P=\\pi_V(m)$ 是其模 $m$ 的最小正周期。把一个周期排在圆上，位置 $0$ 放在顶部。若存在一条轴，使每一对关于该轴互为镜像的项之和都模 $m$ 为零，就称竖直切片成立。由 $V_{(-j)\\bmod P}\\equiv V_j\\pmod m$，镜像 $j\\mapsto (s-j)\\bmod P$ 给出以下平移表述，其中下标取非负整数，并允许 $s=0$。\n\n$$\n\\exists\\,0\\le s<P\\quad\\forall n\\ge 0,\\quad V_n+V_{n+s}\\equiv 0\\pmod m.\n$$\n\n在问题 5.5 的范围内，证明竖直切片成立当且仅当出现以下两个相邻余数。\n\n$$\n\\exists\\,0\\le s<P,\\quad V_s\\equiv-2\\pmod m\\quad\\text{且}\\quad V_{s+1}\\equiv-p\\pmod m.\n$$",
+      "title": "Fiebig–Mbirika–Spilker 问题 5.5：伴随卢卡斯数列的竖直切片"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105808-DA6B-FMSLucasVerticalSlice",
+  "review_scope": {
+    "boundary_cases": "The statement includes undefined order and shift zero. At m=4 and p=4, the period is two and both residues are their own additive inverses.",
+    "correspondence": {
+      "conclusion": "A vertical slice exists exactly when two consecutive residues equal −2 and −p, in the same order.",
+      "correspondence": "The palindrome gives V_{s−j}=V_{j−s} modulo the period. Substituting j=n+s converts reflection to the uniform shift. The range 0≤s<P represents every circular axis and periodicity lets natural indices represent every position.",
+      "definitions": "Definition 2.1 fixes the companion recurrence, Definitions 2.7 and 2.9 give the least positive return and zero, and Definition 2.11 defines their ratio.",
+      "hypotheses": "The question fixes q=1, inherits m>2 and nondegeneracy, and excludes a defined order of four. Undefined order is explicitly included in its examples.",
+      "reviewer": "site-review-kzNbg3uNkwKTX9gHK3fOLwn5jUyw5FqPWMi9v8BUdg4",
+      "scope": "The registered statement answers Question 5.5. Questions 5.3 and 5.4 concern equality of two distinct sequence periods and Conjecture 5.2 concerns descent in the U sequence.",
+      "source_statement": "Fiebig, Mbirika and Spilker, arXiv:2408.14632v2, §5 Question 5.5 and Figure 5, pp. 32–33, https://arxiv.org/html/2408.14632v2#S5.Thmtheorem5."
+    },
+    "dependencies": "Convention 2.2, Definitions 2.1 and 2.7–2.11, Theorems 4.10–4.11, Remark 4.12, Figure 5, and the pinned TrureTuring two-trace equivalence.",
+    "domains": "Integer p, every integer modulus m>2 represented as a natural number, and natural indices in the frozen recursion.",
+    "nonvacuity": "The state update is invertible on the finite residue pairs and hence returns to (2,p). Figure 5 supplies one positive example and two negative examples within the specified scope.",
+    "preparer": "site-publication-5c5e8ee004a33337663d005b7305a208e324c5b6",
+    "reviewer": "site-review-kzNbg3uNkwKTX9gHK3fOLwn5jUyw5FqPWMi9v8BUdg4",
+    "source_sha256": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127",
+    "target_digest": "6a464518f32a5c780c600619115f8a2bc886f7475d26a5d2f3652d285c6d3d33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Morgan Fiebig",
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "§5, Question 5.5, printed and PDF pp. 32–33, including Figure 5 on p. 33.",
+    "path": "README.md",
+    "prior_credit": "Fiebig, Mbirika and Spilker prove cancellation for order four in Theorem 4.11 and ask for a criterion outside that regime in Question 5.5. TrureTuring proves the two-consecutive-trace characterization for every commutative ring and unit q in verticalSlice_iff_two_traces at the cited commit.",
+    "revision": "5c5e8ee004a33337663d005b7305a208e324c5b6",
+    "sha256": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127"
+  },
+  "source_digest": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127",
+  "sources": {
+    "README.md": {
+      "sha256": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\n\n/-- The companion Lucas sequence with `q = 1`, reduced modulo `m`. -/\ndef FMSLucasVerticalSlice.V (m : ℕ) (p : ℤ) : ℕ → ZMod m\n  | 0 => 2\n  | 1 => p\n  | n + 2 => (p : ZMod m) * V m p (n + 1) - V m p n\n\n/-- The least positive return of the two initial residues. -/\ndef FMSLucasVerticalSlice.IsPeriod (m : ℕ) (p : ℤ) (P : ℕ) : Prop :=\n  0 < P ∧ V m p P = V m p 0 ∧ V m p (P + 1) = V m p 1 ∧\n    ∀ r : ℕ, 0 < r → V m p r = V m p 0 → V m p (r + 1) = V m p 1 → P ≤ r\n\n/-- The first positive index at which the companion Lucas sequence vanishes. -/\ndef FMSLucasVerticalSlice.IsEntryPoint (m : ℕ) (p : ℤ) (e : ℕ) : Prop :=\n  0 < e ∧ V m p e = 0 ∧ ∀ r : ℕ, 0 < r → V m p r = 0 → e ≤ r\n\n/-- Question 5.5, using the two consecutive residues to characterize a vertical slice. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (p : ℤ) (P : ℕ),\n    2 < m → 2 < p.natAbs → FMSLucasVerticalSlice.IsPeriod m p P →\n    (∀ e : ℕ, FMSLucasVerticalSlice.IsEntryPoint m p e → P ≠ 4 * e) →\n    ((∃ s : ℕ, s < P ∧ ∀ n : ℕ,\n        FMSLucasVerticalSlice.V m p n + FMSLucasVerticalSlice.V m p (n + s) = 0) ↔\n      ∃ s : ℕ, s < P ∧ FMSLucasVerticalSlice.V m p s = -2 ∧\n        FMSLucasVerticalSlice.V m p (s + 1) = -(p : ZMod m))\n",
+    "state": "preparing",
+    "target_digest": "6a464518f32a5c780c600619115f8a2bc886f7475d26a5d2f3652d285c6d3d33"
+  },
+  "target_id": "proposition"
+}

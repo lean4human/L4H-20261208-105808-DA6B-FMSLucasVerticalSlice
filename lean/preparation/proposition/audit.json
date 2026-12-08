@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one are separate cases. Negative integer parameters remain in the domain and enter through the integer cast.",
+      "clause": "companion-recurrence",
+      "conclusion": "Induction identifies the Lean recursion at every natural index with the reduction of the companion Lucas sequence in the paper.",
+      "definitions": "ZMod m is the ring of residue classes and the integer cast takes the class of p. The initial values and coefficient of the preceding term follow Definition 2.1 with q=1.",
+      "dependencies": "Reduction into ZMod m preserves addition, subtraction and multiplication. The solution checks agreement with the fixed upstream integer-indexed trace on all natural indices.",
+      "hypotheses": "The domain assumptions are imposed by the target before the equivalence. With q=1, both coprimality conditions involving q hold.",
+      "nonvacuity": "The recurrence defines a unique next state from each consecutive pair and starts at the given pair.",
+      "quantifiers": "For each integer p and positive modulus m the definition specifies one residue at each natural index.",
+      "scope_and_credit": "Fiebig, Mbirika and Spilker, arXiv v2, Definition 2.1 and Question 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed modulus is 3 and the first allowed magnitudes of p are attained at p=3 and p=−3.",
+      "clause": "parameter-range",
+      "conclusion": "Each permitted integer p and modulus m is represented with the same inequalities in Lean and the bilingual manuscript.",
+      "definitions": "The natural absolute value of p agrees with its integer absolute value as a magnitude.",
+      "dependencies": "The inherited modulus scope comes from §4.4. The nondegeneracy convention is stated in §2.1.",
+      "hypotheses": "Theorem 4.11 supplies m>2. Convention 2.2 for q=1 excludes precisely p=0, ±1 and ±2.",
+      "nonvacuity": "The p=7 examples in Figure 5 are in range, and existence of their least positive return follows from invertibility.",
+      "quantifiers": "The proposition ranges over every natural modulus, integer p and natural candidate P subject to the displayed conditions.",
+      "scope_and_credit": "The scope follows the authors’ conventions from arXiv v2, pp. 4 and 30–31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "P may be one. In that case the interval 0≤s<P contains exactly s=0.",
+      "clause": "least-period",
+      "conclusion": "A least positive joint return exists, is unique, and is the least positive period of the entire residue sequence.",
+      "definitions": "The return is to the ordered pair of initial residues at indices zero and one.",
+      "dependencies": "The first two residues determine the entire forward sequence. Invertibility extends the same period to the integer-indexed recurrence.",
+      "hypotheses": "The update (a,b)↦(b,pb−a) is a permutation of the finite state space for m>2.",
+      "nonvacuity": "Invertibility gives a cycle through the initial state. The inverse on a state (b,c) is (pb−c,b).",
+      "quantifiers": "Every positive joint return r is tested for minimality, and P is itself a positive joint return.",
+      "scope_and_credit": "Definition 2.7, with the period displayed around the circle in Definition 2.8 and Figure 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the sequence has no positive zero, the universally quantified implication imposes no additional condition.",
+      "clause": "entry-and-order",
+      "conclusion": "Because an entry point is positive, P≠4e is equivalent to P/e differing from four as a ratio.",
+      "definitions": "IsEntryPoint is positivity, the zero congruence, and minimality among positive zero indices.",
+      "dependencies": "The nonzero denominator is ensured by the first conjunct in IsEntryPoint. This formulation avoids truncated natural division.",
+      "hypotheses": "The scope excludes order four when the entry point exists. Figure 5 explicitly includes the undefined order case.",
+      "nonvacuity": "All three Figure 5 sequences have no positive zero. For p=4, m=4, the first positive zero is at 1 and the period is 2.",
+      "quantifiers": "The target applies its order exclusion to every e satisfying this predicate and requires P≠4e for each such e.",
+      "scope_and_credit": "Definitions 2.9 and 2.11, and the treatment of undefined order in Question 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=4, m=4, the cycle (2,0) permits shift zero. This applies the same additive-inverse condition at the fixed positions.",
+      "clause": "global-reflection",
+      "conclusion": "Existence of such an axis is equivalent to simultaneous cancellation across the whole cycle.",
+      "definitions": "In indices modulo P, a reflection is j↦s−j. Theorem 4.10 gives V_{s−j}=V_{j−s}. Setting j=n+s changes the reflected sum to V_{n+s}+V_n, over the same complete set of positions.",
+      "dependencies": "Theorem 4.10 and periodicity justify reduction of negative reflection indices. Equations (4.9) and (4.10) together give the single reflection at order four.",
+      "hypotheses": "All indices can be reduced modulo the least positive period. Positions fixed by the reflection are subject to the same zero-sum condition.",
+      "nonvacuity": "The p=7, m=41 cycle has shift 5. The m=28 cycle has a cancelling pair at positions 0 and 6, while positions 1 and 5 on that reflection sum to 14 modulo 28.",
+      "quantifiers": "A single shift s in one complete system of residues modulo P must work at every nonnegative n.",
+      "scope_and_credit": "The informal remark is read in light of Theorem 4.11 and the three outcomes in Figure 5. The TrureTuring archive documents this reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full target includes composite moduli, nonunit discriminants and modulus four. The same two tests apply to shift zero.",
+      "clause": "two-residue-criterion",
+      "conclusion": "At a fixed s, let W_n=V_n+V_{n+s} in ZMod m. Then W_0=2+V_s and W_1=p+V_{s+1}, and W_{n+2}=pW_{n+1}−W_n. Thus universal cancellation forces both residue tests, and the two tests imply universal cancellation by induction.",
+      "definitions": "The right side tests whether the shifted sequence begins with the additive inverses of the two initial companion residues.",
+      "dependencies": "Independent Lean compilation verifies wishpool_solution against the frozen file, specializing verticalSlice_iff_two_traces from the pinned TrureTuring commit.",
+      "hypotheses": "The biconditional uses the identical modulus, recurrence, period and order assumptions on both sides.",
+      "nonvacuity": "The m=41 example passes both tests at s=5. The m=28 and m=33 examples fail to produce a shift passing both tests.",
+      "quantifiers": "The criterion searches the P possible shifts, including the wrap from s=P−1 to the next periodic residue.",
+      "scope_and_credit": "The original question and the order-four theorem are credited to Fiebig, Mbirika and Spilker. The two-residue theorem is subsequent TrureTuring work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "348d40009118bb834a557f38edbe9551d235abe6be28bcec1d80ab8fa31e16e5",
+  "repository": "lean4human/L4H-20261208-105808-DA6B-FMSLucasVerticalSlice",
+  "reviewer_operation": "site-review-kzNbg3uNkwKTX9gHK3fOLwn5jUyw5FqPWMi9v8BUdg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Question 5.5 and Figure 5 in the fixed arXiv v2 paper on pp. 32–33, the frozen publication manuscript, and the official Lean target. The frozen statement keeps the q=1 recurrence, m>2, nondegenerate integer p, the least positive return of the initial pair, and the exclusion P≠4e at a least positive zero e. The exclusion is vacuous when there is no such zero, as in Figure 5. The m=28 circle fails the slice even though its residues at indices 0 and 6 cancel. Theorem 4.10 gives V_{s-j}=V_{j-s} on indices modulo P, so cancellation across the reflection j↦s−j is equivalent, after setting j=n+s, to V_n+V_{n+s}=0 for all n. Every axis is represented by 0≤s<P. Fixed indices and s=0 obey the same zero-sum equation. For a fixed s the sum sequence follows the same recurrence with initial values V_s+2 and V_{s+1}+p, proving the two-residue criterion in both directions. The independent Lean compilation verifies the frozen equivalence using the pinned TrureTuring two-trace theorem. The authors are credited for posing Question 5.5 and for the order-four result.",
+  "source_digest": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127",
+  "target_id": "proposition"
+}
