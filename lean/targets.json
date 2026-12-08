@@ -24,6 +24,30 @@
           "value": "每个候选位移只需检查两个相邻余数，即可判断整个周期是否逐对抵消。入点不存在时仍可使用该判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes undefined order and shift zero. At m=4 and p=4, the period is two and both residues are their own additive inverses.",
+        "correspondence": {
+          "conclusion": "A vertical slice exists exactly when two consecutive residues equal −2 and −p, in the same order.",
+          "correspondence": "The palindrome gives V_{s−j}=V_{j−s} modulo the period. Substituting j=n+s converts reflection to the uniform shift. The range 0≤s<P represents every circular axis and periodicity lets natural indices represent every position.",
+          "definitions": "Definition 2.1 fixes the companion recurrence, Definitions 2.7 and 2.9 give the least positive return and zero, and Definition 2.11 defines their ratio.",
+          "hypotheses": "The question fixes q=1, inherits m>2 and nondegeneracy, and excludes a defined order of four. Undefined order is explicitly included in its examples.",
+          "reviewer": "site-review-kzNbg3uNkwKTX9gHK3fOLwn5jUyw5FqPWMi9v8BUdg4",
+          "scope": "The registered statement answers Question 5.5. Questions 5.3 and 5.4 concern equality of two distinct sequence periods and Conjecture 5.2 concerns descent in the U sequence.",
+          "source_statement": "Fiebig, Mbirika and Spilker, arXiv:2408.14632v2, §5 Question 5.5 and Figure 5, pp. 32–33, https://arxiv.org/html/2408.14632v2#S5.Thmtheorem5."
+        },
+        "dependencies": "Convention 2.2, Definitions 2.1 and 2.7–2.11, Theorems 4.10–4.11, Remark 4.12, Figure 5, and the pinned TrureTuring two-trace equivalence.",
+        "domains": "Integer p, every integer modulus m>2 represented as a natural number, and natural indices in the frozen recursion.",
+        "evidence": {
+          "audit_sha256": "275c24b7b8c57a82e8700c2fe99c194b46945c2ee83f21e5996e80e0ca861ff3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "348d40009118bb834a557f38edbe9551d235abe6be28bcec1d80ab8fa31e16e5"
+        },
+        "nonvacuity": "The state update is invertible on the finite residue pairs and hence returns to (2,p). Figure 5 supplies one positive example and two negative examples within the specified scope.",
+        "preparer": "site-publication-5c5e8ee004a33337663d005b7305a208e324c5b6",
+        "reviewer": "site-review-kzNbg3uNkwKTX9gHK3fOLwn5jUyw5FqPWMi9v8BUdg4",
+        "source_sha256": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127",
+        "target_digest": "6a464518f32a5c780c600619115f8a2bc886f7475d26a5d2f3652d285c6d3d33"
+      },
       "source": {
         "authors": [
           "Morgan Fiebig",
@@ -36,7 +60,7 @@
         "revision": "5c5e8ee004a33337663d005b7305a208e324c5b6",
         "sha256": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a464518f32a5c780c600619115f8a2bc886f7475d26a5d2f3652d285c6d3d33"
     }
   }
