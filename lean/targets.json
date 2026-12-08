@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105808-DA6B-FMSLucasVerticalSlice",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V_n=V_n(p,1)$ be the companion Lucas sequence defined by\n\n$$\nV_0=2,\\qquad V_1=p,\\qquad V_{n+2}=pV_{n+1}-V_n\\quad(n\\ge 0).\n$$\n\nLet $P=\\pi_V(m)$ be its least positive period modulo $m$. Arrange one period on a circle with position $0$ at the top. A vertical slice means that all pairs reflected across one axis have sum zero modulo $m$. Since $V_{(-j)\\bmod P}\\equiv V_j\\pmod m$, reflection $j\\mapsto (s-j)\\bmod P$ gives the following shift formulation, with nonnegative integer indices and $s=0$ allowed.\n\n$$\n\\exists\\,0\\le s<P\\quad\\forall n\\ge 0,\\quad V_n+V_{n+s}\\equiv 0\\pmod m.\n$$\n\nIn the range of Question 5.5, prove that a vertical slice exists if and only if the following two consecutive residues occur.\n\n$$\n\\exists\\,0\\le s<P,\\quad V_s\\equiv-2\\pmod m\\quad\\text{and}\\quad V_{s+1}\\equiv-p\\pmod m.\n$$",
+          "title": "Fiebig–Mbirika–Spilker Question 5.5 on Vertical Slices of Companion Lucas Sequences",
+          "value": "Two successive residues suffice to test a candidate shift for cancellation across the entire period, even when the sequence has no entry point."
+        },
+        "zh": {
+          "statement": "设 $V_n=V_n(p,1)$ 为满足下列递推的伴随卢卡斯数列。\n\n$$\nV_0=2,\\qquad V_1=p,\\qquad V_{n+2}=pV_{n+1}-V_n\\quad(n\\ge 0).\n$$\n\n设 $P=\\pi_V(m)$ 是其模 $m$ 的最小正周期。把一个周期排在圆上，位置 $0$ 放在顶部。若存在一条轴，使每一对关于该轴互为镜像的项之和都模 $m$ 为零，就称竖直切片成立。由 $V_{(-j)\\bmod P}\\equiv V_j\\pmod m$，镜像 $j\\mapsto (s-j)\\bmod P$ 给出以下平移表述，其中下标取非负整数，并允许 $s=0$。\n\n$$\n\\exists\\,0\\le s<P\\quad\\forall n\\ge 0,\\quad V_n+V_{n+s}\\equiv 0\\pmod m.\n$$\n\n在问题 5.5 的范围内，证明竖直切片成立当且仅当出现以下两个相邻余数。\n\n$$\n\\exists\\,0\\le s<P,\\quad V_s\\equiv-2\\pmod m\\quad\\text{且}\\quad V_{s+1}\\equiv-p\\pmod m.\n$$",
+          "title": "Fiebig–Mbirika–Spilker 问题 5.5：伴随卢卡斯数列的竖直切片",
+          "value": "每个候选位移只需检查两个相邻余数，即可判断整个周期是否逐对抵消。入点不存在时仍可使用该判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Morgan Fiebig",
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "§5, Question 5.5, printed and PDF pp. 32–33, including Figure 5 on p. 33.",
+        "path": "README.md",
+        "prior_credit": "Fiebig, Mbirika and Spilker prove cancellation for order four in Theorem 4.11 and ask for a criterion outside that regime in Question 5.5. TrureTuring proves the two-consecutive-trace characterization for every commutative ring and unit q in verticalSlice_iff_two_traces at the cited commit.",
+        "revision": "5c5e8ee004a33337663d005b7305a208e324c5b6",
+        "sha256": "5b97f5c8c41fe7e6073ccb553f71384e3e2ae076ea57a53ff1e96469b6092127"
+      },
+      "state": "preparing",
+      "target_digest": "6a464518f32a5c780c600619115f8a2bc886f7475d26a5d2f3652d285c6d3d33"
+    }
+  }
 }
